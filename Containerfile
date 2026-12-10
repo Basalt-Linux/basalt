@@ -10,6 +10,7 @@ LABEL org.opencontainers.image.source="https://github.com/basaltlinuxofficial/ba
 # ---------- Assets (sab kuch pehle copy, dracut sab se aakhir mein) ----------
 COPY system_files/ /
 COPY branding/logo.png /tmp/basalt-logo.png
+COPY branding/basalt-logo.svg /usr/share/pixmaps/basalt-logo.svg
 COPY plymouth/basalt/ /usr/share/plymouth/themes/basalt/
 COPY sddm/pixie/ /usr/share/sddm/themes/pixie/
 COPY wallpapers/*.jpg /usr/share/backgrounds/basalt/
@@ -31,7 +32,7 @@ RUN set -eux; \
         -e 's|^NAME=.*|NAME="Basalt Linux"|' \
         -e 's|^PRETTY_NAME=.*|PRETTY_NAME="Basalt Linux 45"|' \
         -e 's|^ID=.*|ID=basalt|' \
-        -e 's|^VARIANT=.*|VARIANT="Kinoite"|' \
+        -e 's|^VARIANT=.*|VARIANT="Atomic Workflow"|' \
         -e 's|^VARIANT_ID=.*|VARIANT_ID=basalt|' \
         -e 's|^VERSION_ID=.*|VERSION_ID=45|' \
         -e 's|^LOGO=.*|LOGO=basalt-logo|' \
@@ -74,7 +75,21 @@ RUN set -eux; \
         rm -f "$dest"; \
         install -D -m 0644 /tmp/basalt-logo.png "$dest"; \
     done; \
-    rm -f /tmp/basalt-logo.png
+    rm -f /tmp/basalt-logo.png; \
+    install -D -m 0644 /usr/share/pixmaps/basalt-logo.svg \
+        /usr/share/icons/hicolor/scalable/places/distributor-logo.svg; \
+    install -D -m 0644 /usr/share/pixmaps/basalt-logo.svg \
+        /usr/share/icons/hicolor/scalable/places/start-here.svg; \
+    install -D -m 0644 /usr/share/pixmaps/basalt-logo.svg \
+        /usr/share/icons/hicolor/scalable/apps/basalt-logo.svg; \
+    for theme in breeze breeze-dark; do \
+        for f in $(find /usr/share/icons/$theme \( -name 'distributor-logo*' -o -name 'start-here*' -o -name 'fedora-logo*' \) 2>/dev/null); do \
+            cp /usr/share/pixmaps/basalt-logo.svg "$f"; \
+        done; \
+    done; \
+    gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true; \
+    gtk-update-icon-cache -f /usr/share/icons/breeze 2>/dev/null || true; \
+    gtk-update-icon-cache -f /usr/share/icons/breeze-dark 2>/dev/null || true
 
 # ---------- Wallpaper package (Plasma) + default wallpaper (naye users) ----------
 COPY wallpapers/package/metadata.json /usr/share/wallpapers/Basalt/metadata.json

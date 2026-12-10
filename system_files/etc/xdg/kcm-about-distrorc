@@ -1,0 +1,4 @@
+[General]
+LogoPath=/usr/share/pixmaps/basalt-logo.png
+Website=https://basaltlinux.gitlab.io/
+Variant=Atomic Workflow
