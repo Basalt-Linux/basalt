@@ -6,7 +6,7 @@ ColorScheme=BreezeLight
 Theme=breeze
 
 [Wallpaper]
-Image=/usr/share/wallpapers/Basalt
+Image=/usr/share/backgrounds/basalt/basalt-light-1.jpg
 
 [kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
 Image=/usr/share/backgrounds/basalt/basalt-light-1.jpg
