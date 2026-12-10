@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Basalt Login Sound
+Exec=sh -c "command -v pw-play >/dev/null && pw-play /usr/share/sounds/basalt/login.wav"
+X-KDE-autostart-after=panel
+NoDisplay=true

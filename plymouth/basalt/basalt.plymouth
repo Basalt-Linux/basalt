@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Basalt
+Description=Basalt Linux boot theme — logo with a soft orange glow
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/basalt
+ScriptFile=/usr/share/plymouth/themes/basalt/basalt.script

@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Basalt Linux" }],
+        "Id": "Basalt",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Basalt"
+    }
+}

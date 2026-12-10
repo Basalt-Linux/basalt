@@ -1,0 +1,99 @@
+# Basalt Linux Plymouth theme
+# Centered logo, soft orange glow pulsing behind it. No spinner.
+# Implements password (LUKS), question, message and normal display.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+scale = screen_h / 1080;
+if (scale < 0.6) scale = 0.6;
+if (scale > 2.0) scale = 2.0;
+
+# --- Glow animation frames (logo already composited in the centre) ---
+frame_count = 24;
+frames = [];
+for (i = 0; i < frame_count; i++) {
+    name = "glow-";
+    if (i < 10) name += "0";
+    name += i + ".png";
+    img = Image(name);
+    frames[i] = img.Scale(img.GetWidth() * scale, img.GetHeight() * scale);
+}
+
+glow_sprite = Sprite(frames[0]);
+glow_sprite.SetPosition(
+    screen_w / 2 - frames[0].GetWidth() / 2,
+    screen_h / 2 - frames[0].GetHeight() / 2,
+    0);
+
+frame_index = 0;
+tick = 0;
+fun refresh_callback() {
+    tick++;
+    if (tick >= 4) {           # ~2 second pulse cycle at 50 fps
+        tick = 0;
+        frame_index = (frame_index + 1) % frame_count;
+        glow_sprite.SetImage(frames[frame_index]);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# --- Text helpers ---
+prompt_sprite = Sprite();
+prompt_sprite.SetPosition(0, 0, 10);
+entry_sprite = Sprite();
+entry_sprite.SetPosition(0, 0, 10);
+message_sprite = Sprite();
+message_sprite.SetPosition(0, 0, 10);
+
+fun show_text(sprite, text, y_offset) {
+    img = Image.Text(text, 1, 1, 1);
+    sprite.SetImage(img);
+    sprite.SetPosition(screen_w / 2 - img.GetWidth() / 2,
+                       screen_h / 2 + y_offset, 10);
+    sprite.SetOpacity(1);
+}
+
+fun hide_text() {
+    prompt_sprite.SetOpacity(0);
+    entry_sprite.SetOpacity(0);
+}
+
+# --- LUKS / password prompt ---
+fun display_password_callback(prompt, bullets) {
+    if (prompt == "") prompt = "Enter password";
+    show_text(prompt_sprite, prompt, 260 * scale);
+    dots = "";
+    for (i = 0; i < bullets; i++) dots += "* ";
+    show_text(entry_sprite, dots, 300 * scale);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+# --- Question prompt (e.g. yes/no) ---
+fun display_question_callback(prompt, entry) {
+    show_text(prompt_sprite, prompt, 260 * scale);
+    show_text(entry_sprite, entry, 300 * scale);
+}
+Plymouth.SetDisplayQuestionFunction(display_question_callback);
+
+# --- Normal boot: hide prompts ---
+fun display_normal_callback() {
+    hide_text();
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+# --- System messages ---
+fun message_callback(text) {
+    show_text(message_sprite, text, 360 * scale);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+# --- Quit: fade glow out ---
+fun quit_callback() {
+    glow_sprite.SetOpacity(0);
+    hide_text();
+    message_sprite.SetOpacity(0);
+}
+Plymouth.SetQuitFunction(quit_callback);

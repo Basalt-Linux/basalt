@@ -1,23 +1,102 @@
-# Basalt Linux — pehli test image
-# Base: Fedora Kinoite 45, sirf yehi. Koi doosra base nahi.
+# Basalt Linux 45 — Build #2 (mukammal branding)
+# Base: Fedora Kinoite 45 (Atomic, KDE Plasma). Ek hi repo, sab kuch isi mein.
 FROM quay.io/fedora-ostree-desktops/kinoite:45
 
-# Version: Fedora se match — Basalt 45 (leaning, final nahi)
 LABEL org.opencontainers.image.title="Basalt Linux"
 LABEL org.opencontainers.image.version="45"
-LABEL org.opencontainers.image.description="Basalt Linux 45 — Fedora Kinoite 45 par based Atomic KDE desktop"
+LABEL org.opencontainers.image.description="Basalt Linux 45 — Atomic Workflow, agent-ready workstation (Fedora Kinoite 45 base)"
+LABEL org.opencontainers.image.source="https://github.com/basaltlinuxofficial/basalt"
 
-# Logo — asal Basalt logo, branding/ folder se
-COPY branding/logo.png /usr/share/pixmaps/basalt-logo.png
+# ---------- Assets (sab kuch pehle copy, dracut sab se aakhir mein) ----------
+COPY system_files/ /
+COPY branding/logo.png /tmp/basalt-logo.png
+COPY plymouth/basalt/ /usr/share/plymouth/themes/basalt/
+COPY sddm/pixie/ /usr/share/sddm/themes/pixie/
+COPY wallpapers/*.jpg /usr/share/backgrounds/basalt/
+COPY sounds/login.wav /usr/share/sounds/basalt/login.wav
 
-# Naam + pehchan — Settings > About aur terminal mein dikhega
-RUN echo 'NAME="Basalt Linux"' >> /usr/lib/os-release && \
-    echo 'PRETTY_NAME="Basalt Linux 45"' >> /usr/lib/os-release && \
-    echo 'VARIANT="Basalt Linux"' >> /usr/lib/os-release && \
-    echo 'VARIANT_ID=basalt' >> /usr/lib/os-release
+# ---------- Packages: Plymouth script plugin, Urdu/Arabic fonts, fastfetch ----------
+RUN set -eux; \
+    dnf install -y \
+        plymouth-plugin-script \
+        google-noto-nastaliq-urdu-fonts \
+        google-noto-sans-arabic-fonts \
+        fastfetch; \
+    dnf clean all; \
+    rm -rf /var/cache/dnf /var/lib/dnf/history* /var/log/dnf*
 
-# Computer ka naam
-RUN echo "basalt" > /etc/hostname
+# ---------- Pehchan: os-release (Universal Blue pattern) ----------
+RUN set -eux; \
+    sed -i \
+        -e 's|^NAME=.*|NAME="Basalt Linux"|' \
+        -e 's|^PRETTY_NAME=.*|PRETTY_NAME="Basalt Linux 45"|' \
+        -e 's|^ID=.*|ID=basalt|' \
+        -e 's|^VARIANT=.*|VARIANT="Kinoite"|' \
+        -e 's|^VARIANT_ID=.*|VARIANT_ID=basalt|' \
+        -e 's|^VERSION_ID=.*|VERSION_ID=45|' \
+        -e 's|^LOGO=.*|LOGO=basalt-logo|' \
+        -e 's|^HOME_URL=.*|HOME_URL="https://basaltlinux.gitlab.io/"|' \
+        -e 's|^DOCUMENTATION_URL=.*|DOCUMENTATION_URL="https://basaltlinux.gitlab.io/"|' \
+        -e 's|^SUPPORT_URL=.*|SUPPORT_URL="https://github.com/basaltlinuxofficial/basalt"|' \
+        -e 's|^BUG_REPORT_URL=.*|BUG_REPORT_URL="https://github.com/basaltlinuxofficial/basalt/issues"|' \
+        -e 's|^CPE_NAME=.*|CPE_NAME="cpe:/o:basaltlinux:basalt:45"|' \
+        -e 's|^ANSI_COLOR=.*|ANSI_COLOR="38;2;255;90;0"|' \
+        -e '/^REDHAT_/d' \
+        -e '/^VERSION_CODENAME=/d' \
+        -e '/^ID_LIKE=/d' \
+        -e '/^BOOTLOADER_NAME=/d' \
+        -e '/^DEFAULT_HOSTNAME=/d' \
+        /usr/lib/os-release; \
+    printf '%s\n' \
+        'ID_LIKE=fedora' \
+        'BOOTLOADER_NAME="Basalt Linux"' \
+        'DEFAULT_HOSTNAME=basalt' \
+        >> /usr/lib/os-release; \
+    grep -q '^LOGO=' /usr/lib/os-release || echo 'LOGO=basalt-logo' >> /usr/lib/os-release; \
+    cat /usr/lib/os-release
 
-# Build ki jaanch
+# ID=basalt ke baad bhi EFI dir fedora hi rahe (Bluefin wala fix)
+RUN set -eux; \
+    if [ -f /usr/sbin/grub2-switch-to-blscfg ]; then \
+        sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg || true; \
+    fi
+
+# ---------- Logo har jagah (regular files; kuch symlink hote hain, pehle rm) ----------
+RUN set -eux; \
+    for dest in \
+        /usr/share/pixmaps/basalt-logo.png \
+        /usr/share/pixmaps/system-logo.png \
+        /usr/share/pixmaps/fedora-logo.png \
+        /usr/share/pixmaps/fedora-gdm-logo.png \
+        /usr/share/icons/hicolor/256x256/places/distributor-logo.png \
+        /usr/share/icons/hicolor/256x256/places/start-here.png \
+        /usr/share/icons/hicolor/256x256/apps/basalt-logo.png; do \
+        rm -f "$dest"; \
+        install -D -m 0644 /tmp/basalt-logo.png "$dest"; \
+    done; \
+    rm -f /tmp/basalt-logo.png
+
+# ---------- Wallpaper package (Plasma) + default wallpaper (naye users) ----------
+COPY wallpapers/package/metadata.json /usr/share/wallpapers/Basalt/metadata.json
+RUN set -eux; \
+    install -D -m 0644 /usr/share/backgrounds/basalt/basalt-light-1.jpg \
+        /usr/share/wallpapers/Basalt/contents/images/2048x1152.jpg; \
+    install -D -m 0644 /usr/share/backgrounds/basalt/basalt-dark-1.jpg \
+        /usr/share/wallpapers/Basalt/contents/images_dark/2048x1152.jpg; \
+    defaults=/usr/share/plasma/look-and-feel/org.fedoraproject.fedora.desktop/contents/defaults; \
+    if [ -f "$defaults" ]; then \
+        sed -i 's|^Image=.*|Image=/usr/share/wallpapers/Basalt|' "$defaults" || true; \
+    fi
+
+# ---------- Plymouth theme default (config file se, container mein mehfooz) ----------
+# /etc/plymouth/plymouthd.conf system_files se aa chuka hai (Theme=basalt).
+# SDDM Pixie: /usr/lib/sddm/sddm.conf.d/10-basalt.conf system_files se aa chuka hai.
+# Accent rang, lock screen, login sound, fastfetch: system_files se aa chuke hain.
+
+# ---------- Initramfs dobara banao (Plymouth theme andar jaye) — SAB SE AAKHIR ----------
+RUN set -eux; \
+    kver=$(ls /usr/lib/modules | head -1); \
+    env DRACUT_NO_XATTR=1 dracut -vf /usr/lib/modules/$kver/initramfs.img "$kver"
+
+# ---------- Build ki jaanch ----------
 RUN bootc container lint
