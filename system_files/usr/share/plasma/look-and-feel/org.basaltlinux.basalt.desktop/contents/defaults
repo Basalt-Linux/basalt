@@ -1,0 +1,12 @@
+[kdeglobals][General]
+AccentColor=255,90,0
+ColorScheme=BreezeLight
+
+[kdeglobals][Icons]
+Theme=breeze
+
+[Wallpaper]
+Image=/usr/share/wallpapers/Basalt
+
+[kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
+Image=/usr/share/backgrounds/basalt/basalt-light-1.jpg

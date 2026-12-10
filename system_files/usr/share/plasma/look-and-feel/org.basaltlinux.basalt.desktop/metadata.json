@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.basaltlinux.basalt.desktop",
+        "Name": "Basalt",
+        "Description": "Basalt Linux light theme \u2014 solid stone, orange accent",
+        "Icon": "basalt-logo",
+        "Authors": [
+            {
+                "Name": "Basalt Linux"
+            }
+        ],
+        "Website": "https://basaltlinux.gitlab.io/",
+        "Version": "45"
+    },
+    "X-Plasma-API": "5.0"
+}
