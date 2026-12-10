@@ -20,6 +20,7 @@ COPY sounds/login.wav /usr/share/sounds/basalt/login.wav
 RUN set -eux; \
     dnf install -y \
         plymouth-plugin-script \
+        sddm \
         google-noto-nastaliq-urdu-fonts \
         google-noto-sans-arabic-fonts \
         fastfetch; \
@@ -107,6 +108,12 @@ RUN set -eux; \
 # /etc/plymouth/plymouthd.conf system_files se aa chuka hai (Theme=basalt).
 # SDDM Pixie: /usr/lib/sddm/sddm.conf.d/10-basalt.conf system_files se aa chuka hai.
 # Accent rang, lock screen, login sound, fastfetch: system_files se aa chuke hain.
+
+# ---------- Login manager: Plasma Login Manager ki jagah SDDM (Pixie theme ke liye) ----------
+RUN set -eux; \
+    systemctl disable plasmalogin.service || true; \
+    systemctl enable sddm.service; \
+    ls -l /etc/systemd/system/display-manager.service
 
 # ---------- Initramfs dobara banao (Plymouth theme andar jaye) — SAB SE AAKHIR ----------
 RUN set -eux; \
