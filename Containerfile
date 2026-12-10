@@ -84,9 +84,7 @@ RUN set -eux; \
     install -D -m 0644 /usr/share/pixmaps/basalt-logo.svg \
         /usr/share/icons/hicolor/scalable/apps/basalt-logo.svg; \
     for theme in breeze breeze-dark; do \
-        for f in $(find /usr/share/icons/$theme \( -name 'distributor-logo*' -o -name 'start-here*' -o -name 'fedora-logo*' \) 2>/dev/null); do \
-            cp /usr/share/pixmaps/basalt-logo.svg "$f"; \
-        done; \
+        find /usr/share/icons/$theme \( -name 'distributor-logo*' -o -name 'start-here*' -o -name 'fedora-logo*' \) -delete 2>/dev/null || true; \
     done; \
     gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true; \
     gtk-update-icon-cache -f /usr/share/icons/breeze 2>/dev/null || true; \
