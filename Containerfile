@@ -114,7 +114,7 @@ RUN set -eux; \
     ls -l /etc/systemd/system/display-manager.service
 
 # ---------- GRUB menu timeout service ----------
-RUN systemctl enable basalt-grub-timeout.service
+RUN chmod +x /usr/libexec/basalt-grub-timeout && systemctl enable basalt-grub-timeout.service
 
 # ---------- Initramfs dobara banao (Plymouth theme andar jaye) — SAB SE AAKHIR ----------
 RUN set -eux; \

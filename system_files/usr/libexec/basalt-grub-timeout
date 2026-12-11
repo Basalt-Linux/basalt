@@ -3,10 +3,13 @@
 marker="# basalt-managed"
 cfg=/boot/grub2/user.cfg
 [ -d /boot/grub2 ] || exit 0
-if [ -f "$cfg" ] && ! grep -q "$marker" "$cfg"; then
-    exit 0
-fi
 mount -o remount,rw /boot 2>/dev/null || true
-printf '%s\nset timeout=5\nset timeout_style=menu\n' "$marker" > "$cfg" || true
+if [ -f "$cfg" ] && ! grep -q "$marker" "$cfg"; then
+    # Apni file maujood hai: usay mitaye baghair aakhir mein apni lines jodo
+    # (GRUB mein baad wali set pehle wali par jeet-ti hai)
+    printf '\n%s\nset timeout=5\nset timeout_style=menu\n' "$marker" >> "$cfg" || true
+else
+    printf '%s\nset timeout=5\nset timeout_style=menu\n' "$marker" > "$cfg" || true
+fi
 mount -o remount,ro /boot 2>/dev/null || true
 exit 0
