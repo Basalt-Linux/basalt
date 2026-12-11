@@ -7,8 +7,9 @@ Rectangle {
 
     Image {
         anchors.centerIn: parent
-        width: 160
-        height: 160
+        anchors.verticalCenterOffset: -30
+        width: 180
+        height: 180
         source: "file:///usr/share/pixmaps/basalt-logo.png"
         fillMode: Image.PreserveAspectFit
         smooth: true
@@ -17,11 +18,18 @@ Rectangle {
     Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.verticalCenter
-        anchors.topMargin: 110
-        width: 120
-        height: 4
-        radius: 2
-        color: "#FF5A00"
-        opacity: 0.35 + (root.stage / 6) * 0.65
+        anchors.topMargin: 90
+        width: 220
+        height: 6
+        radius: 3
+        color: "#3A332A"
+
+        Rectangle {
+            width: parent.width * Math.min(1, Math.max(0.08, root.stage / 6))
+            height: parent.height
+            radius: 3
+            color: "#FF5A00"
+            Behavior on width { NumberAnimation { duration: 300 } }
+        }
     }
 }
