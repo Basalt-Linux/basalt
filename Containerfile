@@ -15,6 +15,7 @@ COPY plymouth/basalt/ /usr/share/plymouth/themes/basalt/
 COPY sddm/pixie/ /usr/share/sddm/themes/pixie/
 COPY wallpapers/*.jpg /usr/share/backgrounds/basalt/
 COPY sounds/login.wav /usr/share/sounds/basalt/login.wav
+COPY welcome/ /tmp/basalt-welcome/
 
 # ---------- Packages: Plymouth script plugin, Urdu/Arabic fonts, fastfetch ----------
 RUN set -eux; \
@@ -112,6 +113,32 @@ RUN set -eux; \
     systemctl disable plasmalogin.service || true; \
     systemctl enable sddm.service; \
     ls -l /etc/systemd/system/display-manager.service
+
+# ---------- Plasma Welcome: Fedora pages hatao, Basalt page lagao ----------
+# Fedora ka plasma-welcome-fedora intro-customization.desktop aur extra-pages
+# deta hai ("Welcome to Fedora"). Dono ko Basalt se badal do.
+RUN set -eux; \
+    rm -rf /usr/share/plasma/plasma-welcome/extra-pages; \
+    install -D -m 0644 /tmp/basalt-welcome/intro-customization.desktop \
+        /usr/share/plasma/plasma-welcome/intro-customization.desktop; \
+    install -D -m 0644 /tmp/basalt-welcome/extra-pages/01-Basalt.qml \
+        /usr/share/plasma/plasma-welcome/extra-pages/01-Basalt.qml; \
+    rm -rf /tmp/basalt-welcome
+
+# ---------- Phinger cursor (Fedora repos mein nahi, upstream release se) ----------
+RUN set -eux; \
+    curl -fsSL -o /tmp/phinger.tar.bz2 \
+        https://github.com/phisch/phinger-cursors/releases/download/v2.2/phinger-cursors-variants.tar.bz2; \
+    tar xjf /tmp/phinger.tar.bz2 -C /usr/share/icons \
+        ./phinger-cursors-dark ./phinger-cursors-light; \
+    rm -f /tmp/phinger.tar.bz2; \
+    ls -d /usr/share/icons/phinger-cursors-dark /usr/share/icons/phinger-cursors-light
+
+# ---------- Default user avatar (naye users) + faces picker ----------
+RUN set -eux; \
+    install -D -m 0644 /usr/share/pixmaps/basalt-logo.png /etc/skel/.face.icon; \
+    install -D -m 0644 /usr/share/pixmaps/basalt-logo.png \
+        /usr/share/pixmaps/faces/basalt-logo.png
 
 # ---------- GRUB menu timeout service ----------
 RUN chmod +x /usr/libexec/basalt-grub-timeout && systemctl enable basalt-grub-timeout.service

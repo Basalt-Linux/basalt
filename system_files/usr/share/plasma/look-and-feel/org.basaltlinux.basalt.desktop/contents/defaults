@@ -10,3 +10,6 @@ Image=Basalt
 
 [kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
 Image=Basalt
+
+[kcminputrc][Mouse]
+cursorTheme=phinger-cursors-dark
