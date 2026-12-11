@@ -123,6 +123,8 @@ RUN set -eux; \
         /usr/share/plasma/plasma-welcome/intro-customization.desktop; \
     install -D -m 0644 /tmp/basalt-welcome/extra-pages/01-Basalt.qml \
         /usr/share/plasma/plasma-welcome/extra-pages/01-Basalt.qml; \
+    install -D -m 0644 /tmp/basalt-welcome/basalt-loves-kde.svg \
+        /usr/share/icons/hicolor/scalable/apps/basalt-loves-kde.svg; \
     rm -rf /tmp/basalt-welcome
 
 # ---------- Phinger cursor (Fedora repos mein nahi, upstream release se) ----------

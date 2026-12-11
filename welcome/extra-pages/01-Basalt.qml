@@ -13,8 +13,8 @@ GenericPage {
 
     Kirigami.Icon {
         Layout.alignment: Qt.AlignHCenter
-        implicitWidth: Kirigami.Units.gridUnit * 8
-        implicitHeight: Kirigami.Units.gridUnit * 8
+        implicitWidth: Kirigami.Units.gridUnit * 4
+        implicitHeight: Kirigami.Units.gridUnit * 4
         source: "basalt-logo"
     }
 }
