@@ -7,6 +7,9 @@
             "top": 1,
             "left": 2,
             "right": 4
+        },
+        "color": {
+            "1": "#FF5A00"
         }
     },
     "display": {
