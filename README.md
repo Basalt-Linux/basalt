@@ -9,12 +9,12 @@ Basalt Linux ka Fedora edition: Fedora Atomic (Kinoite) base par KDE Plasma desk
 - Fedora Kinoite 45 (Atomic / bootc image)
 - Desktop: KDE Plasma
 - Architecture: x86_64
-- Image: `ghcr.io/basaltlinuxofficial/basalt:45`
+- Image: `ghcr.io/basalt-linux/basalt:45`
 
 ## Test karna (Fedora Kinoite / Atomic par)
 
 ```
-rpm-ostree rebase ostree-unverified-registry:ghcr.io/basaltlinuxofficial/basalt:45
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/basalt-linux/basalt:45
 ```
 
 Reboot ke baad Basalt Linux chalega. Wapas jana ho to rollback maujood hai.

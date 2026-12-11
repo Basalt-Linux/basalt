@@ -5,7 +5,7 @@ FROM quay.io/fedora-ostree-desktops/kinoite:45
 LABEL org.opencontainers.image.title="Basalt Linux"
 LABEL org.opencontainers.image.version="45"
 LABEL org.opencontainers.image.description="Basalt Linux 45 — Atomic Workflow, agent-ready workstation (Fedora Kinoite 45 base)"
-LABEL org.opencontainers.image.source="https://github.com/basaltlinuxofficial/basalt"
+LABEL org.opencontainers.image.source="https://github.com/Basalt-Linux/basalt"
 
 # ---------- Assets (sab kuch pehle copy, dracut sab se aakhir mein) ----------
 COPY system_files/ /
@@ -40,8 +40,8 @@ RUN set -eux; \
         -e 's|^LOGO=.*|LOGO=basalt-logo|' \
         -e 's|^HOME_URL=.*|HOME_URL="https://basaltlinux.gitlab.io/"|' \
         -e 's|^DOCUMENTATION_URL=.*|DOCUMENTATION_URL="https://basaltlinux.gitlab.io/"|' \
-        -e 's|^SUPPORT_URL=.*|SUPPORT_URL="https://github.com/basaltlinuxofficial/basalt"|' \
-        -e 's|^BUG_REPORT_URL=.*|BUG_REPORT_URL="https://github.com/basaltlinuxofficial/basalt/issues"|' \
+        -e 's|^SUPPORT_URL=.*|SUPPORT_URL="https://github.com/Basalt-Linux/basalt"|' \
+        -e 's|^BUG_REPORT_URL=.*|BUG_REPORT_URL="https://github.com/Basalt-Linux/basalt/issues"|' \
         -e 's|^CPE_NAME=.*|CPE_NAME="cpe:/o:basaltlinux:basalt:45"|' \
         -e 's|^ANSI_COLOR=.*|ANSI_COLOR="38;2;255;90;0"|' \
         -e '/^REDHAT_/d' \
