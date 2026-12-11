@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Free disk space
         run: |
@@ -23,10 +23,18 @@ jobs:
           sudo docker image prune --all --force || true
 
       - name: Login to GHCR
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Build image
-        run: podman build -t ghcr.io/basaltlinuxofficial/basalt:45 .
+        run: sudo podman build -t ghcr.io/basalt-linux/basalt:45-build .
+
+      - name: Rechunk image
+        run: |
+          sudo podman run --rm --privileged -v /var/lib/containers:/var/lib/containers \
+            quay.io/fedora/fedora-bootc:45 \
+            /usr/libexec/bootc-base-imagectl rechunk \
+            ghcr.io/basalt-linux/basalt:45-build \
+            ghcr.io/basalt-linux/basalt:45
 
       - name: Push image
-        run: podman push ghcr.io/basaltlinuxofficial/basalt:45
+        run: sudo podman push ghcr.io/basalt-linux/basalt:45
