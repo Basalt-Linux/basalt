@@ -130,6 +130,9 @@ RUN set -eux; \
         /usr/share/icons/hicolor/scalable/apps/basalt-loves-kde.svg; \
     rm -rf /tmp/basalt-welcome
 
+# Welcome Center hatao: pehla chehra sirf Basalt Portal hai
+RUN dnf remove -y plasma-welcome plasma-welcome-fedora && dnf clean all
+
 # ---------- Phinger cursor (Fedora repos mein nahi, upstream release se) ----------
 RUN set -eux; \
     curl -fsSL -o /tmp/phinger.tar.bz2 \
