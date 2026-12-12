@@ -131,7 +131,7 @@ RUN set -eux; \
     rm -rf /tmp/basalt-welcome
 
 # Welcome Center hatao: pehla chehra sirf Basalt Portal hai
-RUN dnf remove -y plasma-welcome plasma-welcome-fedora && dnf clean all
+RUN rpm -e --nodeps plasma-welcome plasma-welcome-fedora
 
 # ---------- Phinger cursor (Fedora repos mein nahi, upstream release se) ----------
 RUN set -eux; \
