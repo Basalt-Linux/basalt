@@ -146,7 +146,7 @@ RUN set -eux; \
         /usr/share/pixmaps/faces/basalt-logo.png
 
 # ---------- Basalt Portal installer ----------
-RUN chmod +x /usr/libexec/basalt-install
+RUN chmod +x /usr/libexec/basalt-install /usr/libexec/basalt-portal-firstboot /usr/bin/basalt
 
 # ---------- GRUB menu timeout service ----------
 RUN chmod +x /usr/libexec/basalt-grub-timeout && systemctl enable basalt-grub-timeout.service

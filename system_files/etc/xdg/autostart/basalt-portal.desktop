@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Basalt Portal
+Exec=/usr/libexec/basalt-portal-firstboot
+Icon=basalt-logo
+X-GNOME-Autostart-enabled=true

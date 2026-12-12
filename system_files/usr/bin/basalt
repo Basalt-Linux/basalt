@@ -1,0 +1,13 @@
+#!/bin/bash
+# Basalt Linux ka ek command: har aam kaam yahin se
+case "$1" in
+  portal)   exec python3 /usr/share/basalt/portal/basalt-portal.py ;;
+  update)   exec rpm-ostree upgrade ;;
+  rollback) exec rpm-ostree rollback ;;
+  install)  shift; exec /usr/libexec/basalt-install "$@" ;;
+  *) echo "Basalt Linux"
+     echo "  basalt portal    Portal kholo"
+     echo "  basalt update    System update karo"
+     echo "  basalt rollback  Pichle system par wapas jao"
+     echo "  basalt install <agent|app>   Masalan: basalt install opencode" ;;
+esac
