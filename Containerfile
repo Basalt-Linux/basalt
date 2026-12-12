@@ -16,6 +16,7 @@ COPY sddm/pixie/ /usr/share/sddm/themes/pixie/
 COPY wallpapers/*.jpg /usr/share/backgrounds/basalt/
 COPY sounds/login.wav /usr/share/sounds/basalt/login.wav
 COPY welcome/ /tmp/basalt-welcome/
+COPY portal/ /usr/share/basalt/portal/
 
 # ---------- Packages: Plymouth script plugin, Urdu/Arabic fonts, fastfetch ----------
 RUN set -eux; \
@@ -24,7 +25,9 @@ RUN set -eux; \
         sddm \
         google-noto-nastaliq-urdu-fonts \
         google-noto-sans-arabic-fonts \
-        fastfetch; \
+        fastfetch \
+        git gh podman distrobox tmux ripgrep jq fd-find \
+        python3 nodejs npm python3-gobject gtk4; \
     dnf clean all; \
     rm -rf /var/cache/dnf /var/lib/dnf/history* /var/log/dnf*
 
@@ -141,6 +144,9 @@ RUN set -eux; \
     install -D -m 0644 /usr/share/pixmaps/basalt-logo.png /etc/skel/.face.icon; \
     install -D -m 0644 /usr/share/pixmaps/basalt-logo.png \
         /usr/share/pixmaps/faces/basalt-logo.png
+
+# ---------- Basalt Portal installer ----------
+RUN chmod +x /usr/libexec/basalt-install
 
 # ---------- GRUB menu timeout service ----------
 RUN chmod +x /usr/libexec/basalt-grub-timeout && systemctl enable basalt-grub-timeout.service
