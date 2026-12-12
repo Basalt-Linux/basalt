@@ -22,7 +22,8 @@ class Portal(Gtk.ApplicationWindow):
         side.set_size_request(200, -1)
         for m in ("set_margin_start", "set_margin_end", "set_margin_top", "set_margin_bottom"):
             getattr(side, m)(16)
-        logo = Gtk.Label(label="b"); logo.add_css_class("title-1")
+        logo = Gtk.Picture.new_for_filename("/usr/share/pixmaps/basalt-logo.png")
+        logo.set_size_request(64, 64)
         side.append(logo)
         side.append(Gtk.Label(label="Basalt Linux 45"))
         self.stack = Gtk.Stack()
