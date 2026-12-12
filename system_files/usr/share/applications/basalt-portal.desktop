@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Basalt Portal
+Comment=Agent-ready aur development-ready setup
+Exec=python3 /usr/share/basalt/portal/basalt-portal.py
+Icon=basalt-logo
+Categories=System;Settings;
