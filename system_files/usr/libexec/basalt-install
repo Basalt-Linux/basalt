@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Basalt Portal installer: agent home mein, app Flatpak se. System read-only rehta hai.
+set -euo pipefail
+mkdir -p "$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
+case "${1:-}" in
+  opencode)    curl -fsSL https://opencode.ai/install | bash ;;
+  claude)      curl -fsSL https://claude.ai/install.sh | bash ;;
+  codex)       npm install -g --prefix "$HOME/.local" @openai/codex ;;
+  goose)       curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh | bash ;;
+  copilot)     npm install -g --prefix "$HOME/.local" @github/copilot ;;
+  antigravity) curl -fsSL https://antigravity.google/cli/install.sh | bash ;;
+  pi)          npm install -g --prefix "$HOME/.local" @mariozechner/pi-coding-agent ;;
+  bitwarden)   flatpak install -y flathub com.bitwarden.desktop ;;
+  discord)     flatpak install -y flathub com.discordapp.Discord ;;
+  spotify)     flatpak install -y flathub com.spotify.Client ;;
+  telegram)    flatpak install -y flathub org.telegram.desktop ;;
+  vscode)      flatpak install -y flathub com.visualstudio.code ;;
+  *) echo "Nahi mila: ${1:-}" >&2; exit 1 ;;
+esac
+echo "Lag gaya: $1"
